@@ -30,6 +30,21 @@ sudo ./svc.sh
 
 2. `journalctl -u bus`
 
+### Enabling Persistent Crash Logs
+
+1. Edit retention limits: `sudo nano /etc/systemd/journald.conf`
+
+2. Set
+
+   ```shell
+   Storage=persistent
+   SystemMaxUse=200M
+   RuntimeMaxUse=50M
+   MaxRetentionSec=14day
+   ```
+
+3. Restart journald: `sudo systemctl restart systemd-journald`
+
 ## Building the Thing
 
 Over the years, and across the internet, I've seen an idea crop up continually: an E-Paper Metro Transit Display.
