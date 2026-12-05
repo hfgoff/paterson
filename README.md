@@ -2,10 +2,16 @@
 
 ## First Time Setup
 
-1. Download Go
+1. Download Go & Tailscale
 
 ```shell
-chmod +x && ./install_go_pi.sh
+chmod +x install_go_pi.sh \
+&& ./install_go_pi.sh
+```
+
+```shell
+chmod +x install_ts_pi.sh \
+&& AUTHKEY="" ./install_ts_go.sh
 ```
 
 2. Let non-root control the pi gpio
