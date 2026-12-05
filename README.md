@@ -14,15 +14,18 @@ chmod +x install_ts_pi.sh \
 && AUTHKEY="" ./install_ts_go.sh
 ```
 
-2. Let non-root control the pi gpio
+2. Let non-root control the pi gpio and enable SPI
 
 ```shell
 sudo usermod -aG gpio hunter
+sudo raspi-config nonint do_spi 0
 ```
 
 3. Start it
 
 ```shell
+cp cmd && .env.example .env
+# Add BUSTIME_API_KEY to cmd/.env
 sudo ./svc.sh
 ```
 
@@ -32,7 +35,7 @@ sudo ./svc.sh
 
 ## Debugging
 
-1. ssh into the machine (usually a pi) running the service.
+1. ssh into the service.
 
 2. `journalctl -u bus`
 

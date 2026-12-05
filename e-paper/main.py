@@ -51,7 +51,7 @@ def load_json():
     if not JSON_PATH.exists():
         print(f"[WARN] {JSON_PATH} does not exist, skipping...")
         return {"Bustime": {"bustime-response": {"prd":[]}}, "GeneratedAt": datetime.utcnow().isoformat()}
-    
+
     with JSON_PATH.open("r") as f:
         return json.load(f)
 
@@ -90,14 +90,14 @@ def draw_display(predictions, generated_at):
     image = Image.new("1", (epd.width, epd.height), 255)
     draw = ImageDraw.Draw(image)
 
-    font_title = ImageFont.truetype(fontdir / "DejaVuSansMono-Bold.ttf", 22)
+    font_title = ImageFont.truetype(fontdir / "DejaVuSansMono-Bold.ttf", 20)
     font_body = ImageFont.truetype(fontdir / "DejaVuSansMono-Bold.ttf", 18)
     font_sub = ImageFont.truetype(fontdir / "DejaVuSansMono-Bold.ttf", 14)
 
     y = 0
 
     # Header
-    draw.text((0, y), "Paterson", font=font_title, fill=0)
+    draw.text((0, y), "Jenifer at S Bearly", font=font_title, fill=0)
 
     # accounts for ascenders/descenders
     title_height = font_title.getbbox("Ag")[3]
@@ -145,16 +145,16 @@ def draw_display(predictions, generated_at):
             dx = epd.width - 4
             # anchor=ra means 'right' horizontal, 'baseline' vertical
             draw.text((dx, y), distance, font=font_body, fill=0, anchor="ra")
-        
+
         text_bbox = draw.textbbox((0, 0), route_info, font=font_body)
         font_height = text_bbox[3] - text_bbox[1]
         row_height = max(2 * radius, font_height) + 4
-        
+
         y += row_height
 
     bottom_gap = 55
     y3 = y + 4
-    draw.line((0, y3, epd.width, y3), fill=0)    
+    draw.line((0, y3, epd.width, y3), fill=0)
     y4 = y3 + bottom_gap
     draw.line((0, y4, epd.width, y4), fill=0)
 
@@ -168,7 +168,7 @@ def draw_display(predictions, generated_at):
 
 
 def main_loop():
-    last_mtime = None 
+    last_mtime = None
 
     try:
         while True:
@@ -186,7 +186,7 @@ def main_loop():
                 time.sleep(5)
 
             time.sleep(0.2)
-    
+
     except KeyboardInterrupt:
         print("\nExiting...")
 

@@ -82,7 +82,7 @@ func main() {
 
 		requestParams := url.Values{}
 		requestParams.Set("key", bustimeApiKey)
-		requestParams.Set("stpid", "10089") // See: https://metromap.cityofmadison.com/bustime/wireless/html/home.jsp
+		requestParams.Set("stpid", "1190") // See: https://metromap.cityofmadison.com/bustime/wireless/html/home.jsp
 		requestParams.Set("top", top)
 		requestParams.Set("tmres", "s")     // Set prediciton to seconds precision. Defaults to m (minutes)
 		requestParams.Set("format", "json") // Get response in JSON becuase XML is evil
